@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Barbershop</title>
     <!-- CSS -->
-    <link rel="Stylesheet" href="css\style.css" />
+    <link rel="Stylesheet" href="css/style.css" />
   </head>
 
   <body>
@@ -24,17 +24,17 @@
                 <a href="#cta" class="nav-link">Book</a>
                 <a href="#footer" class="nav-link">Contact</a>
             </nav>
-            <!-- Mobile Menu Button (for later JS) -->
-             <button class="menu-btn" id="menu-btn" aria-label="Open menu">☰</button>
+            <!-- Mobile Menu Button: JavaScipt opens and closes the mobile navigation -->
+             <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
         </div>
-        <!-- Mobile Menu Button (for later JS) -->
+        <!-- Mobile Menu Button: hidden on small screens until JavaScript adds is-open. -->
          <div class="mobile-menu" id="mobileMenu">
             <a href="#features" class="mobile-link">Services</a>
             <a href="#cta" class="mobile-link">Book</a>
             <a href="#footer" class="mobile-link">Contact</a>
          </div>
      </header>
-     <!-- ===== Header Section ===== -->
+     <!-- ===== Hero Section ===== -->
       <section class="hero" id="hero">
         <div class="container hero-inner">
             <div class="hero-text">
@@ -50,48 +50,24 @@
             </div>
             <div class="hero-media">
                 <!-- Replace src with your provided hero image -->
-                 <img src="assets\images\hero.jpg" alt="Barbershop hero" class="hero-image" id="heroImg">
+                 <img src="assets/images/hero.jpg" alt="Barbershop hero" class="hero-image" id="heroImg">
             </div>
         </div>
       </section>
-      <!-- ===== Features/Services Section -->
+      <!-- ===== Features/Services Section ===== -->
     <section class="features" id="features">
         <div class="container">
             <h2 class="section-title" id="featuresTitle">Services</h2>
             <p class="section-subtitle" id="featuresSubtitle">
                 Quality grooming services designed for comfort, style, and confidence.
             </p>
-            <div class="feature-grid" id="featureGrid">
-                <!-- Feature Card 1 -->
-                 <article class="feature-card">
-                    <img src="assets\images\feature-1.jpg" alt="Classic haircut" class="feature-img">
-                    <h3 class="feature-title">Classic haircut</h3>
-                    <p class="feature-text">
-                        Timeless cuts with modern precision-tailored to your style.
-                    </p>
-                 </article>
-                 <!-- Feature Card 2 -->
-                 <article class="feature-card">
-                    <img src="assets\images\feature-2.jpg" alt="Beard trim" class="feature-img">
-                    <h3 class="feature-title">Classic haircut</h3>
-                    <p class="feature-text">
-                        Shade, line-up, and refine your beard for a clean finish.
-                    </p>
-                 </article>
-                 <!-- Feature Card 3 -->
-                 <article class="feature-card">
-                    <img src="assets\images\feature-3.jpg" alt="Straight razor shave" class="feature-img">
-                    <h3 class="feature-title">Straight Razor Shave</h3>
-                    <p class="feature-text">
-                        Hot towel, smooth shave, and classic barbershop experience.
-                    </p>
-                 </article>
-            </div>
+            <!-- ===== Feature Cards ===== -->
+            <div class="feature-grid" id="featureGrid"></div>
         </div>
     </section>
     <!-- ===== Call To Action Section ===== -->
      <section class="cta" id="cta">
-        <div class="container cta inner">
+        <div class="container cta-inner">
             <div class="cta-text">
                 <h2 id="ctaHeading">Ready for a fresh look?</h2>
                 <p id="ctaText">
@@ -101,7 +77,7 @@
             </div>
             <div class="cta-actions">
                 <button class="btn btn-primary" id="ctaBtn">Book Now</button>
-                <button class="btn btn-secondary" id="ctaBtn">Call Us</button>
+                <button class="btn btn-secondary" id="callBtn">Call Us</button>
             </div>
         </div>
         <!-- Optional CTA Image (replace with provided asset if you have one) -->
@@ -141,11 +117,11 @@
             <p class="copyright">
                 © <span id="year"></span> Vintage Barbershop. All rights reserved
             </p>
-            <p> Developed by <a href="https://github.com" rel="author">Michael Heflin-Williams</a></p>
-            <p>Site issues? Contact the <a href="mailto:mhefdr@gmail.com">Webmaster</a> </p>
+            <p id="developer"> Developed by <a href="https://github.com" rel="author">Michael Heflin-Williams</a></p>
+            <p id="webmaster">Site issues? Contact the <a href="mailto:mhefdr@gmail.com">Webmaster</a> </p>
         </div>
       </footer>
       <!-- JS -->
-    <script href="js\main.js"></script>
+    <script src="js/main.js"></script>
   </body>
 </html>
