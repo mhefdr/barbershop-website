@@ -11,10 +11,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Barbershop</title>
     <!-- CSS -->
-    <link rel="Stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/calendar.css" />
   </head>
 
   <body>
+    <main>
+
     <!-- ===== Header/Navbar ===== -->
      <header class="site-header">
         <div class="container header-inner">
@@ -34,6 +37,7 @@
             <a href="#footer" class="mobile-link">Contact</a>
          </div>
      </header>
+
      <!-- ===== Hero Section ===== -->
       <section class="hero" id="hero">
         <div class="container hero-inner">
@@ -54,17 +58,19 @@
             </div>
         </div>
       </section>
+
       <!-- ===== Features/Services Section ===== -->
-    <section class="features" id="features">
+    <section class="features section-space" id="features">
         <div class="container">
             <h2 class="section-title" id="featuresTitle">Services</h2>
             <p class="section-subtitle" id="featuresSubtitle">
                 Quality grooming services designed for comfort, style, and confidence.
             </p>
-            <!-- ===== Feature Cards ===== -->
-            <div class="feature-grid" id="featureGrid"></div>
+            <!-- ===== Feature Cards: Array services in JS ===== -->
+            <div class="feature-grid" id="featureGrid" aria-live="polite"></div>
         </div>
     </section>
+
     <!-- ===== Call To Action Section ===== -->
      <section class="cta" id="cta">
         <div class="container cta-inner">
@@ -79,10 +85,72 @@
                 <button class="btn btn-primary" id="ctaBtn">Book Now</button>
                 <button class="btn btn-secondary" id="callBtn">Call Us</button>
             </div>
-        </div>
-        <!-- Optional CTA Image (replace with provided asset if you have one) -->
-        <!-- <img src="assets/images/cta.jpg" alt="CTA background" class="cta-img") /> -->
+        </div>>
      </section>
+
+     <!-- ===== Appointment Booking Section ===== -->
+    <section class="booking-section section-space" id="booking">
+      <div class="container">
+        <h2 class="section-title">Book an Appointment</h2>
+        <p class="section-subtitle">Choose an available date and time, then enter your appointment details.</p>
+
+        <!-- Purpose: Keep the calendar and booking form side by side on larger screens. -->
+        <!-- Logic: calendar.css changes this grid to one column on narrower screens. -->
+        <div class="booking-layout">
+          <section class="calendar-card" aria-label="Appointment calendar">
+            <div class="calendar-header">
+              <button class="calendar-nav-btn" id="prevMonthBtn" type="button" aria-label="Previous month">&#8592;</button>
+              <h3 id="calendarMonthLabel" aria-live="polite">Month Year</h3>
+              <button class="calendar-nav-btn" id="nextMonthBtn" type="button" aria-label="Next month">&#8594;</button>
+            </div>
+
+            <!-- Purpose: Label the seven calendar columns. -->
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+
+            <!-- Purpose: Receive the day buttons created by calendar.js. -->
+            <div class="calendar-grid" id="calendarGrid" aria-label="Choose an appointment date"></div>
+            <p class="calendar-legend"><span class="legend-dot legend-today"></span> Today <span class="legend-dot legend-selected"></span> Selected <span class="legend-dot legend-unavailable"></span> Unavailable</p>
+          </section>
+
+          <section class="booking-panel" aria-labelledby="bookingPanelTitle">
+            <h3 class="booking-panel-title" id="bookingPanelTitle">Your Appointment</h3>
+            <p class="selected-date-text">Selected date: <strong id="selectedDateText">Choose a date</strong></p>
+
+            <!-- Purpose: Receive available appointment time buttons. -->
+            <!-- Logic: calendar.js rebuilds this area whenever a date or time changes. -->
+            <div class="time-slots" id="timeSlots" aria-live="polite">
+              <p class="booking-hint">Choose a date to see available times.</p>
+            </div>
+
+            <form id="bookingForm" class="booking-form">
+              <div class="form-group">
+                <label for="customerName">Name</label>
+                <input type="text" id="customerName" name="customerName" placeholder="Enter your name" autocomplete="name" required />
+              </div>
+              <div class="form-group">
+                <label for="customerService">Service</label>
+                <select id="customerService" name="customerService" required>
+                  <option value="">Choose a service</option>
+                  <option value="Classic Haircut">Classic Haircut</option>
+                  <option value="Beard Trim">Beard Trim</option>
+                  <option value="Straight Razor Shave">Straight Razor Shave</option>
+                  <option value="Fade & Style">Fade &amp; Style</option>
+                </select>
+              </div>
+              <!-- Purpose: Store the selected time for form validation. -->
+              <!-- Logic: The visible time buttons update this hidden input. -->
+              <input type="hidden" id="selectedTimeInput" name="selectedTime" />
+              <button type="submit" class="btn btn-primary booking-submit-btn">Confirm Booking</button>
+              <p id="bookingMessage" class="booking-message" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
      <!-- ===== Footer Section ===== -->
       <footer class="site-footer" id="footer">
         <div class="container footer-inner">
@@ -117,11 +185,12 @@
             <p class="copyright">
                 © <span id="year"></span> Vintage Barbershop. All rights reserved
             </p>
-            <p id="developer"> Developed by <a href="https://github.com" rel="author">Michael Heflin-Williams</a></p>
-            <p id="webmaster">Site issues? Contact the <a href="mailto:mhefdr@gmail.com">Webmaster</a> </p>
+            <p> Developed by <a href="https://github.com" rel="author">Michael Heflin-Williams</a></p>
+            <p>Site issues? Contact the <a href="mailto:mhefdr@gmail.com">Webmaster</a> </p>
         </div>
       </footer>
       <!-- JS -->
     <script src="js/main.js"></script>
+    <script src="js/calendar.js"></script>
   </body>
 </html>

@@ -4,6 +4,8 @@ Goal: To create a functioning website with interactive behaviors and dynamic abi
 */
 
 // ---- DOM Elements ----
+// Purpose: Find the HTML elements that JavaScript needs to update or control
+// Logic: getElementsById returns the matching element or null if it is not on the page
 const yearEl = document.getElementById("year");
 const menuBtn = document.getElementById("menuBtn");
 const mobileMenu = document.getElementById("mobileMenu");
@@ -14,6 +16,8 @@ const heading = document.getElementById("heroHeading")
 const featureGrid = document.getElementById("featureGrid");
 
 // ----- Services Array -----
+// Purppose: Keep the service information separate from the HTML structure.
+// Logic Each object represents one service. the renderer reads its title, text. and image.
 const services = [
   {
     title: "Classic Haircut",
@@ -37,12 +41,16 @@ const services = [
 */
 
 // ---- Helpers / Functions ----
-// Update footer year automatically
+// Purpose: Update the copyright year without requiring an annual manual edit.
+// Logic: Date gets the current date; getFullYear returns its four-digit year.
 const setCurrentYear = () => {
     const now = new Date();
+    if (yearEl) {
     yearEl.textContent = now.getFullYear();
+    }
 };
-// Toggle mobile menu open/close
+// Purpose: Track whether the mobile menu is currently open.
+// Logic Add or remove the is-open class; css controls whether the panel is visible.
 let isMenuOpen = false;
 const toggleMobileMenu = () => {
     if (!mobileMenu) return;
@@ -54,27 +62,33 @@ const toggleMobileMenu = () => {
         isMenuOpen = false;
     }
 };
-// Close mobile menu (used when a link is clicked)
+// Purpose: Close the mobile menu after a visitor selects a navigation link.
+// Logic: Remove is-open and reset the state variable to false.
 const closeMobileMenu = () => {
     if (!mobileMenu) return;
     mobileMenu.classList.remove("is-open");
     isMenuOpen = false;
 };
-// Reusable function with parameters (practice pattern)
+// Purpose: Provide one reusable wau to change the main hero heading.
+// Logic: The function receives newText as a parameter and places it in the heading.
 const updateHeadingText = (newText) => {
     if (!heading) return;
     heading.textContent = newText;
 };
+
 // ---- Event Listeners ----
-// 1) Set year on page load
+// Purpose: Run the page setup after this script is loaded.
+// Logic: the script is placed at the end of the body.
 setCurrentYear();
-// 2) Hamburger menu toggle
+// Purpose: Open or close the mobile navigation when the hamburger button is clicked.
+// Logic: A click event calls the toggle function; the function changes the CSS class.
 if (menuBtn) {
     menuBtn.addEventListener("click", () => {
         toggleMobileMenu();
     });
 }
 // 3) Close mobile menu when a mobile link is clicked (event delegation)
+// Logic: One listener on the menu checks whether the clicked target is an anchor.
 if (mobileMenu) {
     mobileMenu.addEventListener("click", (event) => {
         // If they clicked on a <a> inside the menu, close it
@@ -83,13 +97,15 @@ if (mobileMenu) {
         }
     });
 }
-// 4) CTA Button: "Book Now" (Placeholder behavior)
+// Purpose: Give the Book Now button a visible response while booking is not connected.
+// Logic: Clicking the button sends a new message to the reusable heading function.
 if (ctaBtn) {
     ctaBtn.addEventListener("click", () => {
         updateHeadingText("Booking coming next - great choice!");
     });
 }
-// 5) Call Button: try to use phone number in the footer
+// Purpose: Show the footer phone number when the visitor clicks Call Us.
+// Logic: Read the phone text when available; otherwise show a fallback message.
 if (callBtn) {
     callBtn.addEventListener("click", () => {
         // If you later set phoneLink to href to tel:, this will work perfectly
@@ -102,35 +118,24 @@ if (callBtn) {
     });
 }
 
-// Renfering features using forEach
-// add rendering freatures function
+// ---- Rendering features using forEach ----
+// Purpose: Build the service cards from the services array and add them to the page.
+// Logic: forEach visits each service object; createElement builds the card; appendChild adds it
 const renderFeatures = () => {
-    if (!featureGrid) return; // Checks if the target (featureGrid) container is missing and if it is stop before trying to use the code
+    if (!featureGrid) return; // Checks if the target (featureGrid) container is missing and if it is stop before trying to use the code 
     
+    featureGrid.innerHTML = "";
+
     services.forEach((service) => {
         const card = document.createElement("article");
         card.classList.add("feature-card");
 
+        // The template literal inserts the current service objects values into the card markup.
         card.innerHTML = ` <img src="${service.image}" alt="${service.title}" class="feature-img" /> <h3 class="feature-title">${service.title}</h3> <p class="feature-text">${service.text}</p> `;
 
         featureGrid.appendChild(card);   
     })
 };
-
-// render features with map() (teaching)
-const renderFeatureMap = () => {
-    const cardsHTML = services
-    .map((service) => {
-        return `
-        <article class="feature-card">
-            <img src ="${service.image}" alt="${service.title}" class="feature-img" />
-            <h3 class="feature-title">${service.title}</h3>
-            <p class="features-text">${service.text}</p>
-        </article>
-        `;
-    })
-    .join("");      //joins the array of strings into a single string
-    featureGrid.innerHTML = cardsHTML;
-};
-
+// Purpose: Start rendering the service cards when the script runs.
+// Logic: Calling the function executes the loop and fills the empty feature-grid element.
 renderFeatures();   // this calls features rendered 
